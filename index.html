@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>E-commerce Profit Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="dashboard-shell">
+    <header class="page-header">
+        <div class="brand-mark" aria-hidden="true">EC</div>
+        <div>
+            <p class="eyebrow">E-COMMERCE TOOLS</p>
+            <h1>Profitability calculator</h1>
+            <p class="page-description">Understand your per-sale margin and monthly performance at a glance.</p>
+        </div>
+    </header>
+
+    <div class="dashboard-grid">
+        <section class="calculator-panel" aria-labelledby="inputsTitle">
+            <div class="panel-heading">
+                <p class="eyebrow">YOUR ASSUMPTIONS</p>
+                <h2 id="inputsTitle">Calculator inputs</h2>
+                <p>Adjust your pricing, costs, and monthly targets.</p>
+            </div>
+
+            <div class="input-section">
+                <h3>Per-sale details</h3>
+                <div class="input-grid">
+                    <div class="field">
+                        <label for="sellingPrice">Selling Price ($)</label>
+                        <input type="number" id="sellingPrice" min="0.01" step="0.01">
+                    </div>
+                    <div class="field">
+                        <label for="productCost">Product Cost ($)</label>
+                        <input type="number" id="productCost" min="0" step="0.01">
+                    </div>
+                    <div class="field">
+                        <label for="shippingCost">Shipping Cost ($)</label>
+                        <input type="number" id="shippingCost" min="0" step="0.01">
+                    </div>
+                    <div class="field">
+                        <label for="advertisingCost">Advertising Cost Per Sale ($)</label>
+                        <input type="number" id="advertisingCost" min="0" step="0.01">
+                    </div>
+                    <div class="field">
+                        <label for="feePercentage">Transaction Fee (%)</label>
+                        <input type="number" id="feePercentage" min="0" max="100" step="0.01">
+                    </div>
+                    <div class="field">
+                        <label for="fixedFee">Fixed Transaction Fee ($)</label>
+                        <input type="number" id="fixedFee" min="0" step="0.01">
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-section">
+                <h3>Monthly targets</h3>
+                <div class="input-grid">
+                    <div class="field">
+                        <label for="monthlyUnitsSold">Monthly Units Sold</label>
+                        <input type="number" id="monthlyUnitsSold" min="0" step="1">
+                    </div>
+                    <div class="field">
+                        <label for="monthlyFixedExpenses">Monthly Fixed Expenses ($)</label>
+                        <input type="number" id="monthlyFixedExpenses" min="0" step="0.01">
+                    </div>
+                </div>
+            </div>
+
+            <div class="calculator-actions">
+                <button type="button" onclick="calculateProfit()">Calculate profitability</button>
+                <button class="reset-button" type="button" onclick="resetCalculator()">Reset calculator</button>
+            </div>
+            <p class="save-status" id="saveStatus" role="status" aria-live="polite">Your inputs save automatically in this browser.</p>
+        </section>
+
+        <section class="summary-panel" aria-labelledby="summaryTitle">
+            <div class="panel-heading summary-heading">
+                <p class="eyebrow">RESULTS</p>
+                <h2 id="summaryTitle">Profitability summary</h2>
+            </div>
+            <div class="results-grid">
+                <article class="metric-card metric-card-featured">
+                    <p class="metric-label">Profit per sale</p>
+                    <p class="metric-value" id="result">$0.00</p>
+                </article>
+                <article class="metric-card">
+                    <p class="metric-label">Profit margin</p>
+                    <p class="metric-value" id="profitMargin">0%</p>
+                </article>
+                <article class="metric-card">
+                    <p class="metric-label">Monthly revenue</p>
+                    <p class="metric-value" id="monthlyRevenue">$0.00</p>
+                </article>
+                <article class="metric-card">
+                    <p class="metric-label">Monthly contribution</p>
+                    <p class="metric-value" id="monthlyContribution">$0.00</p>
+                </article>
+                <article class="metric-card">
+                    <p class="metric-label">Monthly profit</p>
+                    <p class="metric-value" id="monthlyProfit">$0.00</p>
+                </article>
+                <article class="metric-card">
+                    <p class="metric-label">Break-even units</p>
+                    <p class="metric-value" id="breakEvenUnits">0</p>
+                </article>
+                <article class="metric-card">
+                    <p class="metric-label">Break-even revenue</p>
+                    <p class="metric-value" id="breakEvenRevenue">$0.00</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="chart-panel" aria-labelledby="chartTitle">
+            <div class="panel-heading chart-heading">
+                <div>
+                    <p class="eyebrow">MONTHLY OVERVIEW</p>
+                    <h2 id="chartTitle">Financial breakdown</h2>
+                </div>
+                <span class="period-badge">PER MONTH</span>
+            </div>
+            <div class="chart-container">
+                <canvas id="monthlyChart" aria-label="Chart of monthly revenue, expenses, and profit" role="img"></canvas>
+            </div>
+            <p class="chart-note">Variable expenses include all per-sale costs.</p>
+        </section>
+    </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
